@@ -1,0 +1,99 @@
+<!-- Full Multi-Column Site Footer (Dropbox Sign Style) -->
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3 class="footer-col-title">Dropbox Sign</h3>
+        <ul class="footer-col-list">
+          <li><a href="{% url 'enquiries:home' %}#top">Overview</a></li>
+          <li><a href="{% url 'enquiries:home' %}#features">eSignatures</a></li>
+          <li><a href="{% url 'enquiries:home' %}#workflows">Team Workflows</a></li>
+          <li><a href="{% url 'enquiries:signup' %}">30-Day Free Trial</a></li>
+          <li><a href="{% url 'enquiries:home' %}?demo=1" class="footer-link-btn open-demo-modal">Get a demo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">Products</h3>
+        <ul class="footer-col-list">
+          <li><a href="{% url 'enquiries:home' %}#features">Reusable Templates</a></li>
+          <li><a href="{% url 'enquiries:signup' %}">Signer Fields</a></li>
+          <li><a href="{% url 'enquiries:signup' %}">Data Validation</a></li>
+          <li><a href="{% url 'enquiries:signup' %}">Template Links</a></li>
+          <li><a href="{% url 'enquiries:signup' %}">Unlimited Signatures</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">Support</h3>
+        <ul class="footer-col-list">
+          <li><a href="{% url 'enquiries:contact' %}">Contact Us</a></li>
+          <li><a href="{% url 'enquiries:home' %}#workflows">Help Center</a></li>
+          <li><a href="{% url 'enquiries:signup' %}#terms">Terms of Service</a></li>
+          <li><a href="{% url 'enquiries:signup' %}#privacy">Privacy Policy</a></li>
+          <li><a href="{% url 'enquiries:home' %}#features">Security &amp; Compliance</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">Company</h3>
+        <ul class="footer-col-list">
+          <li><a href="{% url 'enquiries:home' %}#top">About Us</a></li>
+          <li><a href="{% url 'enquiries:home' %}#workflows">Solutions</a></li>
+          <li><a href="{% url 'enquiries:signup' %}">Pricing Plans</a></li>
+          <li><a href="{% url 'enquiries:contact' %}">Business Enquiries</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">Developer &amp; Admin</h3>
+        <ul class="footer-col-list">
+          <li><a href="{% url 'enquiries:api_enquiries' %}" target="_blank" rel="noopener">Demo Enquiries API</a></li>
+          <li><a href="{% url 'enquiries:api_contact_enquiries' %}" target="_blank" rel="noopener">Contact Enquiries API</a></li>
+          <li><a href="/admin/">Django Admin Panel</a></li>
+          <li><a href="{% url 'enquiries:contact' %}">Submit Enquiry</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-social-row" aria-label="Social links">
+      <a href="{% url 'enquiries:home' %}" class="footer-social-link" aria-label="X / Twitter">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M18.9 3H22l-6.8 7.8L23 21h-6.2l-4.9-6.4L6.3 21H3.2l7.3-8.3L2.8 3h6.4l4.4 5.8L18.9 3zm-1.1 16.2h1.7L8.1 4.7H6.3l11.5 14.5z"/>
+        </svg>
+      </a>
+      <a href="{% url 'enquiries:home' %}" class="footer-social-link" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2V10H7.3v3h2.8v8h3.4z"/>
+        </svg>
+      </a>
+      <a href="{% url 'enquiries:home' %}" class="footer-social-link" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 00-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 001.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 001.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-brand-row">
+        <a href="{% url 'enquiries:home' %}#top" class="brand brand-light">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <path d="M9.6 4L2 8.9l7.6 4.9L16 8.9 9.6 4zm12.8 0L16 8.9l6.4 4.9L30 8.9 22.4 4zM2 18.7l7.6 4.9L16 18.7l-6.4-4.9L2 18.7zm20.4-4.9L16 18.7l6.4 4.9 7.6-4.9-7.6-4.9zM9.6 25.4L16 29.5l6.4-4.1-6.4-4.1-6.4 4.1z" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="brand-text">Dropbox <strong>Sign</strong></span>
+        </a>
+        <p class="footer-copy">&copy; 2026 Dropbox Sign Clone · Webiizy Web Development Internship Assignment.</p>
+      </div>
+
+      <div class="footer-locale" aria-label="Language">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
+        </svg>
+        <span>English</span>
+      </div>
+    </div>
+  </div>
+</footer>

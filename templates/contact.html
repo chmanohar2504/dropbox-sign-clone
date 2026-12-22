@@ -1,0 +1,255 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Contact Sales — Dropbox Sign{% endblock %}
+
+{% block content %}
+  <!-- Minimal White Header (Matches Screenshot: Logo Only) -->
+  <header class="site-header sales-header" id="contactTop">
+    <div class="container sales-header-inner">
+      <a href="{% url 'enquiries:home' %}" class="brand" aria-label="Dropbox Sign Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <path d="M9.6 4L2 8.9l7.6 4.9L16 8.9 9.6 4zm12.8 0L16 8.9l6.4 4.9L30 8.9 22.4 4zM2 18.7l7.6 4.9L16 18.7l-6.4-4.9L2 18.7zm20.4-4.9L16 18.7l6.4 4.9 7.6-4.9-7.6-4.9zM9.6 25.4L16 29.5l6.4-4.1-6.4-4.1-6.4 4.1z" fill="#0061FE"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Dropbox</strong> <span class="brand-sign-blue">Sign</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="contact-sales-main">
+    <div class="container sales-container">
+      {% if messages %}
+        <div role="status" aria-live="polite" style="margin-bottom: 1.5rem;">
+          {% for message in messages %}
+            <div class="flash-alert flash-{{ message.tags }}" style="margin-bottom: 0.75rem;">
+              <span>{{ message }}</span>
+              <button type="button" class="flash-close" aria-label="Dismiss message">&times;</button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <!-- Two-Column Contact Sales Hero + Form -->
+      <section class="contact-sales-grid" id="salesFormSection">
+        <div class="contact-sales-info">
+          <h1 class="contact-sales-title">
+            Compliance-grade eSignature your security team will sign off on
+          </h1>
+          <p class="contact-sales-lead">
+            SOC 2, HIPAA, GDPR, and eIDAS. A Dropbox Sign specialist will walk through your requirements and tailor a demo to your needs.
+          </p>
+
+          <ul class="sales-benefits-list">
+            <li>
+              <span class="sales-check" aria-hidden="true">&#10003;</span>
+              <div>
+                <strong>Find the right solution</strong>
+                <p>Get recommendations based on your team's workflows, size, and business needs.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sales-check" aria-hidden="true">&#10003;</span>
+              <div>
+                <strong>Plan your rollout</strong>
+                <p>Learn how Dropbox Sign fits into your existing tools and how to get teams up and running quickly.</p>
+              </div>
+            </li>
+            <li>
+              <span class="sales-check" aria-hidden="true">&#10003;</span>
+              <div>
+                <strong>Meet your security requirements</strong>
+                <p>Discuss security, compliance, and admin controls to ensure Dropbox Sign meets your organization's needs.</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="g2-rating-block">
+            <div class="g2-stars-orange" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="g2-rating-text">4.7/5 on G2</div>
+          </div>
+        </div>
+
+        <!-- Right Form Card -->
+        <div class="contact-sales-card">
+          <form method="post" action="{% url 'enquiries:contact' %}" class="demo-form sales-form" novalidate>
+            {% csrf_token %}
+
+            <div class="form-row">
+              <div class="form-group">
+                {{ form.first_name }}
+                {% if form.first_name.errors %}
+                  <span class="field-error">{{ form.first_name.errors.0 }}</span>
+                {% endif %}
+              </div>
+              <div class="form-group">
+                {{ form.last_name }}
+                {% if form.last_name.errors %}
+                  <span class="field-error">{{ form.last_name.errors.0 }}</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                {{ form.email }}
+                {% if form.email.errors %}
+                  <span class="field-error">{{ form.email.errors.0 }}</span>
+                {% endif %}
+              </div>
+              <div class="form-group">
+                {{ form.potential_users }}
+                {% if form.potential_users.errors %}
+                  <span class="field-error">{{ form.potential_users.errors.0 }}</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="form-group">
+              {{ form.company }}
+              {% if form.company.errors %}
+                <span class="field-error">{{ form.company.errors.0 }}</span>
+              {% endif %}
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                {{ form.country }}
+                {% if form.country.errors %}
+                  <span class="field-error">{{ form.country.errors.0 }}</span>
+                {% endif %}
+              </div>
+              <div class="form-group">
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                  <span class="field-error">{{ form.phone.errors.0 }}</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="form-group">
+              {{ form.message }}
+              {% if form.message.errors %}
+                <span class="field-error">{{ form.message.errors.0 }}</span>
+              {% endif %}
+            </div>
+
+            <p class="consent-text sales-consent">
+              By submitting this form, I authorize Dropbox to contact me about product offerings, services, events, and other marketing materials. I may unsubscribe at any time. To learn more, see our
+              <a href="{% url 'enquiries:signup' %}#privacy">Privacy Policy</a>.
+            </p>
+
+            <button type="submit" class="sales-submit-btn">Get a demo</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Customer Logo Strip -->
+      <section class="customer-logos" aria-label="Trusted by teams worldwide">
+        <span class="logo-wordmark logo-serif">Flippa.</span>
+        <span class="logo-wordmark">Talk to a <strong>BROKER</strong></span>
+        <span class="logo-wordmark logo-small-caps">VALOR PAYROLL</span>
+        <span class="logo-wordmark">Crelate <span class="logo-badge">cr</span></span>
+        <span class="logo-wordmark">ingenique</span>
+        <span class="logo-wordmark">mediashower</span>
+        <span class="logo-wordmark">Space Machines Company</span>
+      </section>
+
+      <!-- Orange Testimonial Callout -->
+      <section class="testimonial-banner" aria-label="Customer story">
+        <div class="testimonial-metric">
+          <div class="testimonial-big">2 weeks &rarr; 1 day</div>
+          <div class="testimonial-sub">document signing turnaround</div>
+        </div>
+
+        <blockquote class="testimonial-quote">
+          <p>&ldquo;It saves me and my clients a lot of time.&rdquo;</p>
+          <footer>Jason Lew, Director and Founder of Entrust</footer>
+        </blockquote>
+
+        <div class="testimonial-brand">
+          <strong>Entrust</strong>
+          <span>PUBLIC ACCOUNTING CORPORATION</span>
+        </div>
+      </section>
+
+      <div class="back-to-demo-wrap">
+        <a href="#salesFormSection" class="back-to-demo-link">Get a demo &uarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Contact Sales Footer (Exact 3-Region Layout from Screenshot) -->
+  <footer class="sales-footer">
+    <div class="container sales-container">
+      <div class="sales-footer-layout">
+        <!-- Left: Social Icons + Divider + Language -->
+        <div class="sales-footer-left">
+          <div class="sales-social-icons">
+            <a href="{% url 'enquiries:home' %}" class="sales-social-link" aria-label="X / Twitter">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M18.9 3H22l-6.8 7.8L23 21h-6.2l-4.9-6.4L6.3 21H3.2l7.3-8.3L2.8 3h6.4l4.4 5.8L18.9 3zm-1.1 16.2h1.7L8.1 4.7H6.3l11.5 14.5z"/>
+              </svg>
+            </a>
+            <a href="{% url 'enquiries:home' %}" class="sales-social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.6V3.9c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2V10H7.3v3h2.8v8h3.4z"/>
+              </svg>
+            </a>
+            <a href="{% url 'enquiries:home' %}" class="sales-social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 00-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 001.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 001.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/>
+              </svg>
+            </a>
+          </div>
+
+          <hr class="sales-left-divider">
+
+          <div class="sales-locale">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>
+            </svg>
+            <span>English (United States)</span>
+          </div>
+        </div>
+
+        <!-- Center: Accepted Payment Methods -->
+        <div class="sales-footer-center">
+          <span class="payment-label">Accepted payment methods</span>
+          <div class="payment-badges">
+            <span class="pay-badge">MC</span>
+            <span class="pay-badge">VISA</span>
+            <span class="pay-badge">AMEX</span>
+            <span class="pay-badge">DISCOVER</span>
+          </div>
+        </div>
+
+        <!-- Right: Help Center + Compliance Badges + Legal -->
+        <div class="sales-footer-right">
+          <a href="{% url 'enquiries:home' %}#workflows" class="help-center-link">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+            <span>Help Center</span>
+          </a>
+
+          <div class="compliance-badges">
+            <span class="comp-badge">CPA</span>
+            <span class="comp-badge">HIPAA</span>
+            <span class="comp-badge">SKYHIGH</span>
+            <span class="comp-badge">ISO 9001</span>
+          </div>
+
+          <p class="sales-legal">
+            Dropbox Sign electronic signatures are legally binding in the United States, European Union, United Kingdom, and in many countries around the world.
+            For more information please read our
+            <a href="{% url 'enquiries:signup' %}#terms">Terms and Conditions</a> and
+            <a href="{% url 'enquiries:signup' %}#privacy">Privacy Policy</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+{% endblock %}

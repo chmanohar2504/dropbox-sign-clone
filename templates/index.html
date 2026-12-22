@@ -1,0 +1,459 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dropbox Sign — eSignatures Made Simple{% endblock %}
+
+{% block content %}
+  <!-- Site Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="{% url 'enquiries:home' %}" class="brand" aria-label="Dropbox Sign Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <path d="M9.6 4L2 8.9l7.6 4.9L16 8.9 9.6 4zm12.8 0L16 8.9l6.4 4.9L30 8.9 22.4 4zM2 18.7l7.6 4.9L16 18.7l-6.4-4.9L2 18.7zm20.4-4.9L16 18.7l6.4 4.9 7.6-4.9-7.6-4.9zM9.6 25.4L16 29.5l6.4-4.1-6.4-4.1-6.4 4.1z" fill="#0061FE"/>
+          </svg>
+        </span>
+        <span class="brand-text">Dropbox <strong>Sign</strong></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#features" class="nav-link">Why Dropbox Sign?</a>
+          </li>
+          <li class="nav-item has-dropdown">
+            <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false">
+              Products
+              <svg class="chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="dropdown-menu">
+              <a href="#features" class="dropdown-link">
+                <span class="dropdown-title">Dropbox Sign</span>
+                <span class="dropdown-desc">Send and collect legally binding eSignatures.</span>
+              </a>
+              <a href="#workflows" class="dropdown-link">
+                <span class="dropdown-title">Reusable Templates</span>
+                <span class="dropdown-desc">Turn repetitive agreements into instant links.</span>
+              </a>
+              <a href="{% url 'enquiries:signup' %}" class="dropdown-link">
+                <span class="dropdown-title">Essentials Plan</span>
+                <span class="dropdown-desc">Try 5 templates &amp; unlimited signatures free.</span>
+              </a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a href="#workflows" class="nav-link">Resources</a>
+          </li>
+          <li class="nav-item">
+            <a href="#pricing" class="nav-link">Developers</a>
+          </li>
+          <li class="nav-item">
+            <a href="#pricing" class="nav-link">Pricing</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="{% url 'enquiries:signup' %}" class="btn btn-text">Free trial</a>
+        <div class="nav-item has-dropdown">
+          <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false">
+            Sign in
+            <svg class="chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu dropdown-menu-right">
+            <a href="{% url 'enquiries:signup' %}" class="dropdown-link">
+              <span class="dropdown-title">Sign in to Dropbox Sign</span>
+              <span class="dropdown-desc">Continue with Dropbox, Google, or email.</span>
+            </a>
+            <a href="/admin/" class="dropdown-link">
+              <span class="dropdown-title">Admin Console</span>
+              <span class="dropdown-desc">Manage demo enquiries and records.</span>
+            </a>
+          </div>
+        </div>
+        <a href="{% url 'enquiries:contact' %}" class="btn btn-primary btn-sm">Contact sales &rarr;</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#features" class="mobile-nav-link">Why Dropbox Sign?</a>
+        <a href="#workflows" class="mobile-nav-link">Resources</a>
+        <a href="#pricing" class="mobile-nav-link">Developers</a>
+        <a href="#pricing" class="mobile-nav-link">Pricing</a>
+        <a href="{% url 'enquiries:signup' %}" class="mobile-nav-link">Free trial</a>
+        <a href="{% url 'enquiries:signup' %}" class="mobile-nav-link">Sign in</a>
+        <div class="mobile-drawer-actions">
+          <button type="button" class="btn btn-outline btn-block open-demo-modal">Get a demo</button>
+          <a href="{% url 'enquiries:contact' %}" class="btn btn-primary btn-block">Contact sales &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="flash-messages container" role="status" aria-live="polite">
+      {% for message in messages %}
+        <div class="flash-alert flash-{{ message.tags }}">
+          <span>{{ message }}</span>
+          <button type="button" class="flash-close" aria-label="Dismiss message">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <a href="#pricing" class="hero-api-pill">
+            <span class="pill-code">&lt;/&gt;</span>
+            <span>Ship secure signing experiences with the Dropbox Sign API &rarr;</span>
+          </a>
+          <h1 class="hero-title">Simplify eSignatures for every team</h1>
+          <p class="hero-description">
+            Dropbox Sign makes it easy to send, sign, and manage agreements without the extra complexity—so work can move faster from request to signature.
+          </p>
+          <div class="hero-cta-group">
+            <a href="{% url 'enquiries:signup' %}" class="btn btn-primary btn-lg">
+              Start a 30-day free trial &rarr;
+            </a>
+            <button type="button" class="btn btn-light-outline btn-lg open-demo-modal">
+              Get a demo &rarr;
+            </button>
+          </div>
+          <p class="hero-note">
+            <span class="g2-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <strong>4.7/5 G2 rating</strong> &middot; Cancel anytime during your free trial.
+          </p>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img
+              src="{% static 'images/hero-signing.jpg' %}"
+              alt="Document signing illustration showing a digital contract being signed"
+              class="hero-illustration"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- First Section Below the Hero: Core Features -->
+    <section class="section section-white" id="features">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Why teams choose Dropbox Sign</p>
+          <h2 class="section-title">Everything you need to move agreements forward</h2>
+          <p class="section-subtitle">
+            Streamline contracts, NDAs, and onboarding paperwork with an intuitive signing experience built for both senders and recipients.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                <path d="M4 17l4.5-1.2L19 5.3a1.5 1.5 0 00-2.1-2.1L6.4 13.7 4 17z" stroke="#0061FE" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M4 20h16" stroke="#1E1919" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Send documents in seconds</h3>
+            <p class="feature-text">
+              Upload PDFs or Word docs, drop in signer fields, initials, and dates, then send for signature in just a few clicks.
+            </p>
+            <a href="{% url 'enquiries:signup' %}" class="feature-link">Try it free &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                <rect x="4" y="4" width="12" height="15" rx="1.5" stroke="#1E1919" stroke-width="1.8"/>
+                <path d="M8 8h4M8 12h4M8 16h2" stroke="#0061FE" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M16 7h2.5A1.5 1.5 0 0120 8.5v11a1.5 1.5 0 01-1.5 1.5h-10" stroke="#1E1919" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Reusable templates &amp; links</h3>
+            <p class="feature-text">
+              Format your most frequent forms once, apply data validation rules, and share template links across your entire team.
+            </p>
+            <button type="button" class="feature-link btn-link-reset open-demo-modal">See templates in action &rarr;</button>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                <path d="M12 3l7 3v5c0 4.8-3 8.5-7 10-4-1.5-7-5.2-7-10V6l7-3z" stroke="#1E1919" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9 12l2 2 4-4" stroke="#0061FE" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Legally binding &amp; auditable</h3>
+            <p class="feature-text">
+              Every completed document comes with a tamper-evident audit trail, timestamps, and automatic encrypted cloud storage.
+            </p>
+            <a href="#workflows" class="feature-link">Explore workflows &rarr;</a>
+          </article>
+        </div>
+
+        <div class="trust-bar" aria-label="Platform highlights">
+          <div class="trust-stat">
+            <span class="trust-number">80%</span>
+            <span class="trust-label">faster agreement turnaround</span>
+          </div>
+          <div class="trust-stat">
+            <span class="trust-number">100%</span>
+            <span class="trust-label">ESIGN, UETA &amp; eIDAS compliant</span>
+          </div>
+          <div class="trust-stat">
+            <span class="trust-number">24/7</span>
+            <span class="trust-label">real-time signer status tracking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Second Section Below the Hero: Team Workflows & Demo CTA -->
+    <section class="section section-neutral" id="workflows">
+      <div class="container workflow-grid">
+        <div class="workflow-media">
+          <div class="workflow-image-card">
+            <img
+              src="{% static 'images/workflow-section.jpg' %}"
+              alt="Workflow illustration showing template preparation, signature request, and verified document storage"
+              class="workflow-illustration"
+            >
+          </div>
+        </div>
+
+        <div class="workflow-content">
+          <p class="section-eyebrow">Built for every team</p>
+          <h2 class="section-title">One workflow from request to signed agreement</h2>
+          <p class="section-subtitle workflow-lead">
+            Connect document signing directly into how your organization already works—whether you are onboarding hires, closing enterprise deals, or managing vendor NDAs.
+          </p>
+
+          <!-- Interactive Team Tabs (Vanilla JS) -->
+          <div class="workflow-tabs" role="tablist" aria-label="Use cases by team">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sales">Sales</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="hr">HR</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ops">Operations</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="legal">Legal</button>
+          </div>
+
+          <div class="tab-panel" id="tabPanel" role="tabpanel">
+            <ul class="checklist" id="tabChecklist">
+              <li>Send proposals and order forms for instant signature</li>
+              <li>Track when prospects view and complete contracts</li>
+              <li>Auto-save signed agreements neatly to cloud folders</li>
+            </ul>
+          </div>
+
+          <div class="workflow-cta-group">
+            <button type="button" class="btn btn-primary open-demo-modal">Get a demo</button>
+            <a href="{% url 'enquiries:signup' %}" class="btn btn-outline">Start a 30-day free trial</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section: Choose the right solution for you -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <h2 class="pricing-heading">Choose the right solution for you</h2>
+
+        <div class="pricing-grid">
+          <!-- Left Card: Dropbox Sign -->
+          <article class="pricing-card">
+            <div class="pricing-card-body">
+              <h3 class="pricing-card-title">Send agreements with Dropbox Sign</h3>
+              <p class="pricing-card-desc">
+                Share documents, collect electronic signatures, and automatically save completed copies.
+              </p>
+            </div>
+
+            <div class="pricing-card-footer">
+              <p class="pricing-amount">
+                <span class="pricing-value">Starts at $15</span>
+                <span class="pricing-unit">/ user / month (billed yearly)</span>
+              </p>
+              <a href="{% url 'enquiries:signup' %}" class="pricing-btn pricing-btn-primary">
+                <span>Start a 30-day free trial</span>
+                <span class="pricing-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <p class="pricing-note">Cancel anytime during trial.</p>
+            </div>
+          </article>
+
+          <!-- Right Card: Dropbox Sign API -->
+          <article class="pricing-card">
+            <div class="pricing-card-body">
+              <h3 class="pricing-card-title">Integrate eSignatures with Dropbox Sign API</h3>
+              <p class="pricing-card-desc">
+                Build secure, branded signing directly into your website, app, or customer experience.
+              </p>
+            </div>
+
+            <div class="pricing-card-footer">
+              <p class="pricing-amount">
+                <span class="pricing-value">Starts at $75</span>
+                <span class="pricing-unit">/ 50 requests / month (billed yearly)</span>
+              </p>
+              <a href="{% url 'enquiries:contact' %}" class="pricing-btn pricing-btn-outline">
+                <span>Get started</span>
+                <span class="pricing-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="pricing-sales-bar">
+          <span>Looking for a custom team plan or enterprise API volume?</span>
+          <div class="pricing-sales-actions">
+            <a href="{% url 'enquiries:contact' %}" class="pricing-sales-link">Contact sales &rarr;</a>
+            <button type="button" class="pricing-sales-link btn-link-reset open-demo-modal">Get a demo &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include "includes/footer.html" %}
+
+  <!-- Get a Demo Popup Modal -->
+  <div
+    class="modal-overlay"
+    id="demoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="demoModalTitle"
+    aria-describedby="demoModalDesc"
+    data-open-on-load="{% if open_demo_modal %}true{% else %}false{% endif %}"
+    hidden
+  >
+    <div class="modal-dialog" role="document">
+      <button type="button" class="modal-close" id="closeDemoModal" aria-label="Close modal">
+        &times;
+      </button>
+
+      <div class="modal-header">
+        <h2 class="modal-title" id="demoModalTitle">Get a demo</h2>
+        <p class="modal-description" id="demoModalDesc">
+          A Dropbox Sign specialist will walk through your requirements and tailor a demo to your needs.
+        </p>
+      </div>
+
+      <!-- Success State (shown after valid DB save) -->
+      <div class="modal-success" id="demoSuccessState" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+            <circle cx="12" cy="12" r="10" fill="#E8F6EE"/>
+            <path d="M7.5 12.2l3 3 6-6.2" stroke="#0F7B45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Demo request received!</h3>
+        <p id="demoSuccessMessage">
+          Thank you! Your demo request has been saved. A Dropbox Sign specialist will reach out shortly.
+        </p>
+        <div class="success-actions">
+          <button type="button" class="btn btn-primary" id="successDoneBtn">Done</button>
+          <button type="button" class="btn btn-outline" id="submitAnotherBtn">Submit another enquiry</button>
+        </div>
+      </div>
+
+      <!-- Demo Enquiry Form -->
+      <form
+        id="demoEnquiryForm"
+        class="demo-form"
+        method="post"
+        action="{% url 'enquiries:submit_demo' %}"
+        novalidate
+      >
+        {% csrf_token %}
+
+        <div class="form-alert" id="formGlobalError" role="alert" hidden></div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="id_first_name">First Name <span class="required">*</span></label>
+            {{ form.first_name }}
+            <span class="field-error" data-error-for="first_name">
+              {% if form.first_name.errors %}{{ form.first_name.errors.0 }}{% endif %}
+            </span>
+          </div>
+          <div class="form-group">
+            <label for="id_last_name">Last Name <span class="required">*</span></label>
+            {{ form.last_name }}
+            <span class="field-error" data-error-for="last_name">
+              {% if form.last_name.errors %}{{ form.last_name.errors.0 }}{% endif %}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="id_email">Work Email <span class="required">*</span></label>
+            {{ form.email }}
+            <span class="field-error" data-error-for="email">
+              {% if form.email.errors %}{{ form.email.errors.0 }}{% endif %}
+            </span>
+          </div>
+          <div class="form-group">
+            <label for="id_phone">Phone <span class="required">*</span></label>
+            {{ form.phone }}
+            <span class="field-error" data-error-for="phone">
+              {% if form.phone.errors %}{{ form.phone.errors.0 }}{% endif %}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="id_country">Country <span class="required">*</span></label>
+            {{ form.country }}
+            <span class="field-error" data-error-for="country">
+              {% if form.country.errors %}{{ form.country.errors.0 }}{% endif %}
+            </span>
+          </div>
+          <div class="form-group">
+            <label for="id_potential_users">Potential Users <span class="required">*</span></label>
+            {{ form.potential_users }}
+            <span class="field-error" data-error-for="potential_users">
+              {% if form.potential_users.errors %}{{ form.potential_users.errors.0 }}{% endif %}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="id_message">How can we help? <span class="required">*</span></label>
+          {{ form.message }}
+          <span class="field-error" data-error-for="message">
+            {% if form.message.errors %}{{ form.message.errors.0 }}{% endif %}
+          </span>
+        </div>
+
+        <p class="consent-text">
+          By submitting this form, you agree that Dropbox Sign may process your contact details to respond to your demo request in accordance with our
+          <a href="{% url 'enquiries:signup' %}#privacy">Privacy Policy</a> and <a href="{% url 'enquiries:signup' %}#terms">Terms of Service</a>.
+        </p>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="demoSubmitBtn">
+          <span class="btn-label">Submit</span>
+          <span class="btn-spinner" aria-hidden="true" hidden></span>
+        </button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
