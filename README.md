@@ -1,4 +1,4 @@
-# Dropbox Sign Clone — Webiizy Web Development Internship Assignment
+# Dropbox Sign Clone
 
 A responsive full-stack web application inspired by [Dropbox Sign](https://sign.dropbox.com/), built with **HTML5, CSS3, Vanilla JavaScript, Python, and Django (SQLite)**.
 
